@@ -1,0 +1,1160 @@
+class Vector
+    {
+        const int MAX = 101;
+        private int[] v;
+        private int n;
+        public Vector ()
+        {
+            v = new int[MAX];
+            n = 0;
+        }
+        public void Cargar(int n1, int a, int b)
+        {
+            n = n1;
+            Random r = new Random();
+            for (int i = 1; i <= n; i++)
+            {
+                v[i] = r.Next(a, b + 1);
+            }
+        }
+        public string Descargar()
+        {
+            string s;
+            s = "";
+            for (int i = 1; i <= n; i++)
+            {
+                s = s + v[i] + " | ";
+            }
+            return s;
+        }
+        public double Acum()
+        {
+            int i;
+            double f;
+            Nentero na;
+            na = new Nentero();
+            f = 0;
+            for (i = 1; i <= n; i++)
+            {
+                na.cargar(v[i]);
+                f = f +i * 2 / na.fact ();
+            }
+            return f;
+        }
+        public int RetDim()
+        {
+            return n;
+        }
+        public int RetEle(int i)
+        {
+            return v[i];
+        }
+        public int acum()
+        {
+            int i, a;
+            a = 0;
+            for (i = 1; i <= n; i++)
+                a = a + v[i];
+            return a;
+        }
+        public double Media()
+
+        {
+            return (double)acum() / n;
+        }
+        public double DesvMedia()
+        {
+            double a, m;
+            a = 0;
+            m = Media();
+            for (int i = 1; i <= n; i++)
+            {
+                a = a + Math.Abs(v[i] - m);
+            }
+            return a / n;
+        }
+        public double DesvEstandar()
+        {
+            double a, m;
+            a = 0;
+            m = Media();
+            for (int i = 1; i <= n; i++)
+            {
+                a = a + Math.Pow (v[i] - m,2);
+            }
+            return Math .Sqrt (a / n);
+        }
+        public int Minimo()
+        {
+            int i, max;
+            max = v[1];
+            for (i = 2; i <= n; i++)
+                if (v[i] < max)
+                    max = v[i];
+            return max;
+        }
+        public int Maximo()
+        {
+            int i, max;
+            max = v[1];
+            for (i = 1; i <= n; i++)
+                if (v[i] > max)
+                    max = v[i];
+            return max;
+        }
+        public bool BuscSec(int ele)
+        {
+            int i;
+            bool b;
+            i = 1;
+            b = false;
+            while ((i<=n)&&(b==false))
+            {
+                if (v[i] == ele)
+                    b = true;
+                else
+                    i++;
+            }
+            return b;
+        }
+        public int BuscSec1(int ele)
+        {
+            int i,b;
+            i = 1;
+            b = 0;
+            while ((i <= n) && (b==0))
+            {
+                if (v[i] == ele)
+                    b = i;
+                else
+                    i++;
+            }
+            return b;
+        }
+        public int BuscSec2(int ele)
+        {
+            int i, d, b; ;
+            i = 1; d = n; b = 0;
+            while ((i <= d) && (b == 0))
+            {
+                if ((v[i] == ele || (v[d] == ele)))
+                    if (v[i] == ele)
+                        b = i;
+                    else
+                        b = d;
+                else
+                {
+                    i++;
+                    d--;
+                }
+
+            }
+            return b;
+        }
+        public void CargarEleNoRepe(int n1, int a, int b)
+        {
+             int ele;
+             Random r = new Random();
+             do
+             {
+                 ele = r.Next(a, b + 1);
+                 if (!(BuscSec1(ele) != 0))
+                 {
+                     n++;
+                     v[n] = ele;
+                 }
+             }
+             while (!(n == n1));
+        }
+        public void CargarXM(int vi, int m, int b)//b=5    vi=4     m=3
+        {
+             int i = 1;
+             v[i] = vi;
+             while (i <= b)
+             {
+                 int res= v[i] * m;
+                 i++;n++;
+                 v[i] = res;
+             }
+
+           /* int i = 1 ;
+            v[i] = vi;
+            for (i = 2; i <= b ; i++)
+            {
+                v[i] = v[i] * m;
+            }*/
+        }
+        public int MaxPorRango(int a, int b)
+        {
+            int i, may;
+            may = v[a];
+            for (i = 1; i <= b - a; i++)
+                if (v[a + i] > may)
+                    may = v[a + i];
+            return may;
+
+        }
+        public Boolean NotaAprob(int pa)
+        {
+            bool b = true;
+            int i = 1;
+            while ((i <= n) && (b == true))
+                if (!(v[i] >= pa))
+                    b = false;
+                else
+                    i++;
+            return b;
+        }
+        public void Intersec(Vector v2, ref Vector v3)
+        {
+            int i;
+            v3.n = 0;
+            for (i = 1; i <= n; i++)
+            {
+                if (v2.BuscSec(v[i]))
+                {
+                    v3.n++;
+                    v3.v[v3.n] = v[i];
+                }
+            }
+        }
+        public void PURGAR(ref Vector v2)
+        {
+            v2.n = 0;
+            for (int i = 1; i <= n; i++)
+            {
+                if (!(v2.BuscSec(v[i])))
+                {
+                    v2.cargar(v[i]);
+                }
+            }
+        }
+        public void cargar(int ele)
+        {
+            n++;
+            v[n] = ele;
+        }
+        public void Elimpos(int a)
+        {
+            int i;
+           
+            for (i = 1; i <= n; i++)
+            {
+                v[a] = v[n];
+                v[n] = v[a];
+                n--;
+                i = n;
+            }
+        }
+        public void Elimpos1(int pos)
+        {
+            for (int i = 1; i <= n - pos; i++)
+            {
+                v[pos + (i - 1)] = v[pos + i];
+            }
+            this.n = n - 1;
+        }
+        public void elimxrango(int a, int b)
+        {
+            int i;
+            for (i = a; i <= b; i++)
+            {
+                    Elimpos(i);
+            }
+        }
+        public double  peso1(int a)
+        {
+            int i,m;
+            double betty;
+            betty = 0.035;
+            for ( i = 1; i <= n; i++)
+            {
+                m = v[i];
+                betty  = betty  * a;
+            }
+            return betty;
+        }
+        public void compri(int a, int b)
+        {
+            int i;
+            for (i = 1; i <= n - b; i++)
+                v[a + i - 1] = v[b + i];
+            n = n - (b - a + 1);
+        }
+        public void inter(int p1,int p2)
+        {
+            int aux;
+            aux = v[p1];
+            v[p1] = v[p2];
+            v[p2] = aux;
+        }
+        public void Orden_X_Inter()
+        {
+            int p, d;
+            for (p = 1; p <= n-1; p++)
+            {
+                for (d = p + 1; d <= n; d++)
+                    if (v[d] <= v[p])
+                        inter(d, p);
+            }
+        }
+        public void ElimEleNoPrimo()
+        {
+            int  i, a;
+            for (i = 1; i <= n;)
+            {
+            
+                a = v[i];
+                if (verifPrim(a))
+                {
+                    Elimpos1(i);
+                 
+                }
+                else
+                {
+                
+                    i++;
+                }
+            }
+        }
+        
+        public void ord_x_inter2()//descendente
+        {
+            int p, d;
+            for (p = 1; p <= n-1; p++)
+            {
+                for ( d = n; d >= p+1; d--)
+                {
+                    if (v[d] > v[p])
+                        inter(p, d);
+                }
+            }
+        }
+        public void ord_x_inter3()
+        {
+            int p, d;
+            for ( p = n; p >= 2; p--)
+            {
+                for ( d = p-1; d >=1; d--)
+                {
+                    if (v[p] < v[d])
+                        inter(p, d);
+                }
+            }
+        }
+        public void ord_x_inter4()
+        {
+            int p, d;
+            for ( p = n; p >= 2; p--)
+            {
+                for ( d = 1; d <= p-1; d++)
+                {
+                    if (v[p] > v[d])
+                        inter(p, d);
+                }
+            }
+        }
+        public void ord_x_selec()
+        {
+            int p, d, s;
+            for ( p = 1; p <= n-1; p++)
+            {
+                s = p;
+                for (d = p+1; d <= n; d++)
+                
+                    if (v[d] < v[s])
+                        s = d;
+                    if (s != p)
+                        inter(s, p);
+            }
+        }
+        public void ord_x_conteo(ref Vector r)
+        {
+            int p, d;
+            Vector c = new Vector();
+            c.Cargar(n, 1, 1);
+            for ( p = 1; p <= n-1; p++)
+            {
+                for ( d = p+1; d <= n; d++)
+                {
+                    if (v[d] > v[p])
+                        c.v[d]++;
+                    else
+                        c.v[p]++;
+                }
+            }
+            for (int i = 1; i <= n; i++)
+            {
+                r.v[c.v[i]] = v[i];
+            }
+            r.n = n;
+        }
+        public void ord_burbuja()
+        {
+            int t, d;
+            for ( t =n; t >= 2; t--)
+            {
+                for ( d = 1; d <= t-1; d++)
+                {
+                    if (v[d] > v[d + 1])
+                        inter(d, d + 1);
+                }
+            }
+        }
+        public void ord_x_insercion(int ele)
+        {
+            int d;
+            bool b = true;
+            d = n;
+            while ((d>=1)&&(b==true))
+            {
+                if(v[d]>ele)
+                {
+                    v[d + 1] = v[d];
+                    d--;
+                }
+                else
+                {
+                    b = false;
+                }
+            }
+            v[d + 1] = ele;
+            n++;
+        }
+        public void ord_inserc(ref Vector r)
+        {
+            for (int i = 1; i <= n; i++)
+            {
+                r.ord_x_insercion(v[i]);
+            }
+        }
+        public void segAproRepro()//avance de la clase
+        {
+            int p, d;
+            for (p = 1; p <= n-1; p++)
+                for ( d = p + 1; d <= n; d++)
+                    if ((v[d] > 50) && (v[p] < 51) ||
+                        (v[d] > 50) && (v[p] > 50) && (v[d]<v[p])||
+                        (v[d] < 51) && (v[p] < 51) && (v[d] < v[p])) 
+                        inter(d,p);
+        }
+        public void segparImpar()//avance de la clase
+        {
+            int p, d;
+            Nentero nd, np;
+            nd = new Nentero();
+            np = new Nentero();
+            for (p = 1; p <= n - 1; p++)
+                for (d = p + 1; d <= n; d++)
+                {
+                    nd.cargar(v[d]); np.cargar(v[p]);
+                
+                    if ((nd.verifpar()) && (!np.verifpar ()) ||
+                        (nd.verifpar()) && (np.verifpar()) && (v[d] < v[p]) ||
+                        (!nd.verifpar()) && (!np.verifpar()) && (v[d] < v[p]))
+                        inter(d, p);
+                }
+        }
+        public void Intercalarmayor_menor()
+        {
+            int p, d;
+            bool b = false;
+            for (p = 1; p <= n - 1; p++)
+            {
+                if (b)
+                    for (d = p + 1; d <= n; d++)
+                    {
+                        if (v[d] > v[p])
+                            inter(d, p);
+                    }
+                else
+                    for (d = p + 1; d <= n; d++)
+                    {
+                        if (v[d] < v[p])
+                            inter(d, p);
+                    }
+                b = !b;
+            }
+
+            
+
+
+        }
+        public void InterParImpar()//avance de la clase
+        {
+            int p, d;
+            Nentero nd, np;
+            bool b = true;
+            nd = new Nentero();
+            np = new Nentero();
+            for (p = 1; p <= n - 1; p++)
+            {
+                if (b)
+
+                    for (d = p + 1; d <= n; d++)
+                    {
+                        nd.cargar(v[d]); np.cargar(v[p]);
+
+                        if ((nd.verifpar()) && (!np.verifpar()) ||
+                            (nd.verifpar()) && (nd.verifpar()) && (v[d] < v[p]) ||
+                            (!np.verifpar()) && (!np.verifpar()) && (v[d] < v[p]))
+                            inter(d, p);
+                    }
+                else
+                    for (d = p + 1; d <= n; d++)
+                    {
+                        nd.cargar(v[d]); np.cargar(v[p]);
+                        if ((!nd.verifpar()) && (np.verifpar()) ||
+                            (!nd.verifpar()) && (!nd.verifpar()) && (v[d] < v[p]) ||
+                            (np.verifpar()) && (np.verifpar()) && (v[d] < v[p]))
+                            inter(d, p);
+
+                    }
+                b = !b;
+            }
+
+                
+        }
+        public int Frecuencia(int ele)//muy importante
+        {
+            int fr = 0;
+            for (int i = 1; i <= n; i++)
+            {
+                if (v[i] == ele)
+                    fr++;
+            }
+            return fr;
+        }
+        public void ord_x_mult(int m)
+        {
+            for (int p = m; p <= (((n / m) * m)-m); p=p+m)
+            {
+                for (int d = p + m; d <= ((n / m) * m); d=d+m)
+                {
+                    if (v[d] < v[p])
+                        inter(p, d);
+                }
+            }
+        }
+        public void Exa1(int m) //intercambia x multiplo eje    123456  =  1 ''6'' 3 ''4'' 5 ''2''  mult 2
+        {
+            int i, ne;
+            ne = n / m;
+            for (i = 1; i <=ne/2 ; i++)
+            {
+                inter(i * m, (ne - i + 1)*m);
+            }
+        }
+        public void InterVector()
+        {
+            for (int i = 1; i <= n/2; i++)
+            {
+                inter(i, n - i + 1);
+            }
+        }
+        public void espiral(ref Vector v2)//no sirve, bueno si pero tiene objeto auxiliar
+        {
+            v2.n = 0;
+            ord_burbuja();
+            for (int i = 1; i <= n; i=i+2)
+            {
+                if (!(v2.BuscSec(v[i])))
+                {
+                    v2.n++;
+                    v2.v[v2.n] = v[i];
+                }
+            }
+            if(n%2==0)
+            for (int d = n; d >= 2; d=d-2)
+            {
+                if (v2.BuscSec(v[d]))
+                {
+                    v2.n++;
+                    v2.v[v2.n] = v[d];
+                }
+                else
+                {
+                    v2.n++;
+                    v2.v[v2.n] = v[d];
+                }
+
+            }
+            else
+            {
+                for (int d = n-1; d >= 2; d = d - 2)
+                {
+                    if (v2.BuscSec(v[d]))
+                    {
+                        v2.n++;
+                        v2.v[v2.n] = v[d];
+                    }
+                    else
+                    {
+                        v2.n++;
+                        v2.v[v2.n] = v[d];
+                    }
+
+                }
+            }
+        }
+        
+        public bool verif_capi(int num)//muy importante
+        {
+            int num1,num3,dig;
+            num1 = num; num3 = 0;
+            while (num > 0)
+            {
+                dig = num % 10;
+                num = num / 10;
+                num3 = num3 * 10 + dig;
+            }
+            return num1 == num3;
+        }
+        public void Elimcapi()//modelo de examen
+        {
+            int i, a;
+            for (i = 1; i <= n;)
+            {
+
+                a = v[i];
+                if (verif_capi (a))
+                {
+                    Elimpos1(i);
+
+                }
+                else
+                {
+
+                    i++;
+                }
+            }
+        }
+        public void ord_burbuja_x_rango(int a, int b)//muy importante
+        {
+            int t, d;
+           // b=n;
+            for (t = b; t >= 2; t--)
+            {
+                for (d = a; d <= t - 1; d++)
+                {
+                    if (v[d] > v[d + 1])
+                        inter(d, d + 1);
+                }
+            }
+        }
+        public void ord_burbuja_x_rango2(int a, int b)//muy importante
+        {
+            int t, d;
+            // b=n;
+            for (t = b; t >= 2; t--)
+            {
+                for (d = a; d <= t - 1; d++)
+                {
+                    if (v[d] < v[d + 1])
+                        inter(d, d + 1);
+                }
+            }
+        }
+        
+        public void espiralsimple_X_rango(int a,int b)//modelo de examen
+        {
+            ord_burbuja_x_rango(a, b);
+            int j = b;
+            int i = a + 1;
+            int aux = 0;
+        
+            while (i < j)
+            {
+                aux = v[i];
+                {
+                    for (int k = i; k < j; k++)
+                    {
+                        v[k] = v[k + 1];
+                    }
+                    v[j] = aux;
+                    i = i + 1;
+                    j--; 
+                }
+            }
+        }
+        public double SerieFibo(int m)//modelo de examen
+        {
+           // fibo(dato);
+            double s = 0;
+            bool b = true;
+            double r = 1;
+            for (int i = m; i <= n; i=i+m)
+            {
+                if (b == true)
+                {
+                    s = s + (r / Facftorial(v[i]));
+                    r = r + 2;
+                    b = false;
+                }
+                else
+                {
+                    s = s - (r / Facftorial(v[i]));
+                    r = r + 2;
+                    b = true;
+                }
+            }
+            return s;
+        }
+        public void fibo(int dato)//muy importante
+        {
+            n = dato;
+            int a = -1;
+            int b = 1;
+            int c = a + b;
+            for (int i = 1; i <= n; i++)
+            {
+                v[i] = c;
+                a = b;
+                b = c;
+                c = a + b;
+            }
+        }
+        public int Facftorial(int dato)//muy importante
+        {
+           
+            if (dato == 0)
+            {
+                return 1;
+            }
+            else
+            {
+                return Facftorial(dato - 1) * dato;
+            }
+        }
+        public void fiboVector(int n1, int a, int b)//muy importante
+        {
+            int i, c;
+            n = n1;
+            for (i = 1; i <= n; i++)
+            {
+                c = a + b;
+                a = b;
+                b = c;
+                v[i] = c;
+            }
+        }
+        public void Purgar() //eliminar elementos iguales muy importante
+        {
+            int i, j, k;
+            for (i = 1; i <= n; i++)
+            {
+                j = i + 1;
+                while (j <= n)
+                {
+                    if (v[i] == v[j])
+                    {
+                        for (k = j; k <= n - 1; k++)
+                        {
+                            v[k] = v[k + 1];
+                        }
+                        n--;
+                    }
+                    else
+                    {
+                        j++;
+                    }
+                }
+            }
+        }
+        public void FrecPrimo(Vector v2, Vector v3)//modelo de examen
+        {
+            v2.n = 0;
+            v3.n = 0;
+            for (int i = 1; i <= n; i++)
+            {
+                if (verifPrim(v[i]))
+                    v2.cargar(v[i]);
+            }
+            v2.ord_burbuja();
+            v2.Purgar();
+            for (int i = 1; i <= v2.n; i++)
+            {
+                int f = Frecuencia(v2.v[i]);
+                v3.cargar(f);
+            }
+        }
+        public int frec_x_rango(int a,int b,int ele)
+        {
+            int fr = 0;
+            for (int i = a; i <= b; i++)
+            {
+                if (v[i] == ele)
+                    fr++;
+            }
+            return fr;
+        }
+        public void FrecDistAB(Vector e, Vector f, int a, int b)//muy importante
+        {
+            int i, c, ele, frec;
+            i = a; c = 0;
+            ord_burbuja_x_rango(a, b);
+            while (i <= b)
+            {
+                ele = v[i]; frec = 0;
+                while ((i <= b) && (ele == v[i]))
+                {
+                    i++; frec++;
+                }
+                c++;
+                e.v[c] = ele; f.v[c] = frec;
+            }
+            e.n = c; f.n = c;
+        }
+        public void OrdXInter()
+        {
+            int i, j;
+            for (i = 1; i <= n - 1; i++)
+            {
+                for (j = i + 1; j <= n; j++)
+                {
+                    if (v[j] < v[i])
+                    {
+                        inter (j, i);
+                    }
+                }
+            }
+        }
+        public bool Freccbool(int ele)
+        {
+            bool cam = false;
+            int fr = 0;
+            int i = 1;
+            while ((i <= n) && (cam == false))
+            {
+                if (v[i] == ele)
+                { 
+                    fr++;
+                    i++;
+                }
+                else
+                    i++;
+                if (fr >= 2)
+                    cam = true;
+            }
+            return cam;
+        }
+        public bool Freccbool_X_Rango(int ele,int a,int b)
+        {
+            bool cam = false;
+            int fr = 0;
+            int i = a;
+            n = b;
+            while ((i <= b) && (cam == false))
+            {
+                if (v[i] == ele)
+                {
+                    fr++;
+                    i++;
+                }
+                else
+                    i++;
+                if (fr >= 2)
+                    cam = true;
+            }
+            return cam;
+        }
+        public void OrdDescF1(int a, int b)
+        {
+            for (int i = a; i <= b; i++)
+            {
+                if(frec_x_rango (a,b,v[i])>1)
+                {
+                    for (int j = i; j <= b; j++)
+                    {
+                        if(frec_x_rango (a,b,v[j])>1)
+                        {
+                            if (v[i] < v[j])
+                                inter(i, j);
+                        }
+                    }
+                }
+            }
+        }
+        public void OrdDescF2(int a,int b)
+        {
+            for (int i = a; i <= b; i++)
+            {
+                if(frec_x_rango(a, b, v[i]) == 1)
+                {
+                    for (int j = i; j <= b; j++)
+                    {
+                        if(frec_x_rango(a, b, v[j]) == 1)
+                        {
+                            if (v[i] < v[j])
+                                inter(i, j);
+                        }
+                    }
+                }
+            }
+        }
+        public void SegmentarRep(int a, int b)
+        {
+            for (int i = a; i <= b; i++)
+            {
+                for (int j = i; j <= b; j++)
+                {
+                    if(frec_x_rango (a,b,v[i])<frec_x_rango(a, b, v[j]))
+                    {
+                        inter(i, j);
+                    }
+                }
+            }
+            OrdDescF1(a, b);
+            OrdDescF2(a, b);
+        }
+        public void DifSimetrica(Vector v2, Vector v3)
+        {
+            v3.n = 0;
+            for (int i = 1; i <= n; i++)
+            {
+                if(!(v2.BuscSec(v[i])))
+                {
+                    v3.cargar(v[i]);
+                }
+            }
+            for (int i = 1; i <= v2.n; i++)
+            {
+                if (!(BuscSec(v2.v[i])))
+                {
+                    v3.cargar(v2.v[i]);
+                }
+            }
+            v3.Purgar();
+        }
+        public bool Verif_Rigor(int n1)
+        {
+            bool cam = true;
+            int p = 1;
+            int d = p + 1;
+            while ((p <= n - 1) && (cam == true))
+            {
+                int a = v[p];
+                int b = v[d];
+                a = a + n1;
+                if (a != b)
+                {
+                    cam = false;
+                }
+                a = a - n1;
+                v[p] = a;
+                v[d] = b;
+                p++;
+                d++;
+            }
+            return cam;
+        }
+        public void ord_burbuja_Asc()//muy importante
+        {
+            int t, d;
+            // b=n;
+            for (t = n; t >= 2; t--)
+            {
+                for (d = 1; d <= t - 1; d++)
+                {
+                    if (v[d] > v[d + 1])
+                        inter(d, d + 1);
+                }
+            }
+        }
+        public void Grabar(string Narch1)
+        {
+            int i;
+            ArchSec a1 = new ArchSec();
+            a1.Abrir_Grabar(Narch1);
+            for ( i = 1; i <= n; i++)
+            {
+                a1.Grabar(v[i]);
+            }
+            a1.Cerrar_Grabar();
+        }
+        public void Leer(string Narch1)
+        {
+            ArchSec a1 = new ArchSec();
+            a1.Abrir_Leer(Narch1);
+            while (!a1.Verif_Fin())
+            {
+                cargar(a1.Leer());
+            }
+            a1.Cerrar_Leer();
+        }
+        public void ElimFrecc()
+        {
+            int aux = 0;
+            int p = 1;
+            int k = 1;
+            int monitofeliz;
+            while ((p <=n)&&(k<=n))
+            {
+                monitofeliz = 0;
+                aux = v[p];
+                int i = p;
+                while (i <= n)
+                {
+                    int b = v[i];
+                    if ((aux==b)&&(Freccbool(aux)))
+                    {
+                        Elimpos1(i);
+                        monitofeliz++;
+                    }
+                    else
+                    {
+                        if ((aux == b)&&(monitofeliz >=1))
+                            Elimpos1(i);
+                        else
+                            i++;
+                    }
+                        
+                }
+                if (monitofeliz >= 1)
+                    p = 1;
+                else
+                    p++;
+            }
+        }
+        public void ElimXMult(int m)
+        {
+            int cont = 0;
+            int j = n;
+            int i = 0;
+            i = i + m;
+            int aux = 0;
+
+            while (i <= j)
+            {
+                aux = v[i];
+                {
+                    for (int k = i; k < j; k++)
+                    {
+                        v[k] = v[k + 1];
+                    }
+                    v[j] = aux;
+                    cont++;
+                    i = i + m-1;
+                    j--;
+                }
+            }
+            n = n - cont;
+        }
+        public void segparImparXMult(int m)//camila good
+        {
+            int p, d;
+            Nentero nd, np;
+            nd = new Nentero();
+            np = new Nentero();
+            for (p = m; p <= (((n / m) * m)-m); p=p+m)
+                for (d = p + m; d <= ((n/m)*m); d=d+m)
+                {
+                    nd.cargar(v[d]); np.cargar(v[p]);
+
+                    if ((nd.verifpar()) && (!np.verifpar()) ||
+                        (nd.verifpar()) && (np.verifpar()) && (v[d] < v[p]) ||
+                        (!nd.verifpar()) && (!np.verifpar()) && (v[d] < v[p]))
+                        inter(d, p);
+                }
+        }
+        
+        
+        
+        public void CargarVectorRan(int n1)
+        {
+            n = n1;
+            int jes=0;
+            int temp,aux;
+
+            Random r = new Random();
+            for (int i = 1; i <= n;i++)
+            {
+                jes = 0;
+                temp = 5;
+                while (temp > 0)
+                {
+                    aux = r.Next(1, 7);
+                    jes = jes * 10 + aux;
+                    temp--;
+
+                }
+                v[i] = jes;
+            }
+        }
+        public bool BusSecN(int x,int h)
+        {
+            bool sw = false; int cant = 0; int aux = 0; int c = 5;
+            while ((c>0)&&(sw==false))
+            {
+                aux = x % 10;
+                x = x / 10;
+                if (aux == h)
+                    cant++;
+                if (cant >= 2)
+                    sw = true;
+                c--;
+            }
+            return sw;
+        }
+        public void JugadaEscalera( Vector v3)
+        {
+            v3.n = 0; bool ban = false;
+            int c = 0; int i = 1; int aux = 0; int jess = 0;int a = 0;
+            while (i<=n)
+            {
+                aux = v[i];
+                jess = aux;
+                c = 5;
+                ban = false;
+                while ((c>0)&&(ban==false))
+                {
+                    a = jess % 10;
+                    jess = jess / 10;
+                    if(BusSecN (aux,a)==true)
+                    {
+                        ban = true;
+                    }
+                    else
+                    {
+                        if (jess <= 0)
+                            v3.cargar(v[i]);
+                    }
+                    c--;
+                }
+                i++;
+            }
+        }
+        public void envioFinal(int x)
+        {
+            int i = x;
+            int aux = v[i];
+            while (i <= (n - x) + 1)
+            {
+                v[i] = v[i + 1];
+                i++;
+            }
+            v[n] = x;
+        }
+        public void ordxfrecuencia()
+        {
+            int acum = 0;
+            int acum2 = 0;
+            this.ord_burbuja();
+            for (int i = 1; i <= n-1; i++)
+            {
+                for (int j = i+1; j <= n; j++)
+                {
+                    acum = v[i]; acum2 = v[j];
+                    if (this.Frecuencia(acum) > this.Frecuencia(acum2))
+                            this.inter(i, j);
+                }
+            } 
+        }
+        public void invertxmitad()
+        {
+            this.ord_burbuja();
+            int i = 1;
+            this.ord_burbuja_x_rango(i, n / 2);
+            this.ord_burbuja_x_rango2((n / 2) + 1, n);
+        }
+    }
